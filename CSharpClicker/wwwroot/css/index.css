@@ -1,0 +1,224 @@
+﻿body {
+    background: linear-gradient(135deg, #fdf6e3 0%, #fffbea 100%);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.sun-bg {
+    background: rgba(255, 246, 227, 0.9);
+}
+
+#click-item {
+    background-image: url(../images/flower_full.png);
+    width: 400px;
+    height: 400px;
+    background-repeat: no-repeat;
+    border: none;
+    background-position: center;
+    background-size: contain;
+    background-color: transparent;
+    cursor: url(../images/sun_cursor.cur), pointer;
+    transition: transform 0.2s;
+    margin: 20px auto;
+    display: block;
+}
+
+    #click-item:hover {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.card {
+    background-color: #fff8e1;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+    border: 2px solid #ffd54f;
+    margin-bottom: 20px;
+}
+
+#greeting {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    #greeting h2 {
+        color: #ff9800;
+        margin-bottom: 10px;
+    }
+
+    #greeting h4 {
+        color: #ffb74d;
+        margin: 5px 0;
+    }
+
+#stats {
+    margin-bottom: 20px;
+}
+
+    #stats h5 {
+        color: #5d4037;
+        margin: 10px 0;
+    }
+
+#boosts {
+    margin-top: 30px;
+}
+
+    #boosts h3 {
+        text-align: center;
+        color: #388e3c;
+        margin-bottom: 20px;
+    }
+
+.wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 100%;
+    padding: 10px;
+}
+
+.boost-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 180px;
+    padding: 15px;
+    background: linear-gradient(145deg, #fff9c4, #fff59d);
+    border: 2px solid #ffd54f;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(255, 193, 7, 0.3);
+    font-size: 13px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .boost-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+    }
+
+    .boost-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        border-radius: 10px;
+        background: transparent;
+        margin-bottom: 10px;
+        padding: 5px;
+    }
+
+    .boost-item button {
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #ffb74d, #ff9800);
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 14px;
+        margin-top: 10px;
+        transition: all 0.3s;
+    }
+
+        .boost-item button:hover:not(:disabled) {
+            background: linear-gradient(145deg, #ff9800, #f57c00);
+            transform: translateY(-2px);
+        }
+
+        .boost-item button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #ccc;
+        }
+
+    .boost-item h6 {
+        margin: 5px 0;
+        color: #5d4037;
+    }
+
+    .boost-item .boost-price {
+        color: #1976d2;
+        font-weight: bold;
+    }
+
+    .boost-item .boost-quantity {
+        color: #388e3c;
+        font-weight: bold;
+    }
+
+.buy-boost-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.boost-item.disabled {
+    opacity: .7;
+    filter: grayscale(50%);
+}
+
+.sun-counter {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff8f00;
+    text-shadow: 2px 2px 4px rgba(255, 193, 7, 0.3);
+}
+
+    .sun-counter::before {
+        content: "✨ ";
+    }
+
+@media (max-width: 768px) {
+    #click-item {
+        width: 300px;
+        height: 300px;
+    }
+
+    .wrapper {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .boost-item {
+        flex: 0 0 auto;
+        width: 160px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.type-auto {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #4caf50;
+}
+
+.type-click {
+    background: #e3f2fd;
+    color: #1565c0;
+    border: 1px solid #2196f3;
+}

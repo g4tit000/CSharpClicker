@@ -1,0 +1,74 @@
+﻿@model IndexViewModel
+
+@section styles {
+    <link href="~/css/index.css" rel="stylesheet">
+}
+
+@section scripts {
+    <script src="~/js/index.js"></script>
+}
+
+<div class="container">
+    <div id="greeting" class="card">
+        <h2>Приветствуем тебя, @Model.UserInfo.UserName! 🌻</h2>
+        <div class="sun-counter">
+            У тебя есть <span id="currentScore">@Model.UserInfo.CurrentScore</span> ✨
+        </div>
+        <h4>Всего ты собрал <span id="recordScore">@Model.UserInfo.RecordScore</span> ✨</h4>
+    </div>
+
+    <div id="stats" class="card">
+        <div class="row text-center">
+            <div class="col-md-6">
+                <h5>За клик: <span id="profitPerClick">@Model.UserInfo.ProfitPerClick</span> ✨</h5>
+            </div>
+            <div class="col-md-6">
+                <h5>Автоматически: <span id="profitPerSecond">@Model.UserInfo.ProfitPerSecond</span> ✨/сек</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <button id="click-item" title="Кликни чтобы получить солнечные лучики!"></button>
+        <p class="text-muted mt-2">Кликай по цветку чтобы собирать солнечные лучики! ✨</p>
+    </div>
+
+    <div id="boosts" class="card">
+        <h3>🧪 Удобрения для цветка</h3>
+        <div class="wrapper">
+            @foreach (var boost in Model.Boosts)
+            {
+                var userBoost = Model.UserInfo.UserBoosts.FirstOrDefault(ub => ub.BoostId == boost.Id);
+                var imgSrc = $"data:image/png;base64,{Convert.ToBase64String(boost.Image)}";
+
+                <div data-boost-id="@boost.Id" class="boost-item">
+                    <img src="@imgSrc" alt="@boost.Title" />
+                    <h6><strong>@boost.Title</strong></h6>
+                    <p class="small">
+                        @if (boost.IsAuto)
+                        {
+                            <span class="type-auto">⏱️ @boost.Profit ✨/сек</span>
+                        }
+                        else
+                        {
+                            <span class="type-click">👆 +@boost.Profit ✨</span>
+                        }
+                    </p>
+                    <h6>
+                        💰 <span data-boost-price>@(userBoost != null ? userBoost.CurrentPrice : boost.Price)</span> ✨
+                    </h6>
+                    <h6>
+                        🛒 <span data-boost-quantity>@(userBoost?.Quantity ?? 0)</span> шт.
+                    </h6>
+                    <button class="buy-boost-button">
+                        Купить
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 20px; color: #795548; font-size: 14px;">
+    <p>💡 Автоклики работают сами по себе даже когда ты не на сайте!</p>
+</div>
